@@ -85,8 +85,8 @@ export function BlackHole({ hovered, animate = true, ...props }: { hovered: bool
         <sphereGeometry args={[1, 64, 64]} />
         <meshBasicMaterial color="#000000" toneMapped={false} />
       </mesh>
-      {/* accretion disk, tilted almost edge-on */}
-      <mesh rotation={[-Math.PI / 2 + 0.16, 0, -0.18]} material={disk} renderOrder={2}>
+      {/* accretion disk, tilted almost edge-on. It ignores the mouse so it can't block planets near it */}
+      <mesh raycast={() => null} rotation={[-Math.PI / 2 + 0.16, 0, -0.18]} material={disk} renderOrder={2}>
         <ringGeometry args={[1.3, 3.3, 256, 8]} />
       </mesh>
       {/* lensed halo + photon ring always face the camera */}

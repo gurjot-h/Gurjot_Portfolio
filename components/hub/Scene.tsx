@@ -25,6 +25,19 @@ const ORBITS = [
   { radius: 5.9, angle: -0.7, size: 0.48 }, // project 3
 ];
 const ORBIT_SPEED = 0.012; // radians per second
+
+const CAMERA_Y = 4.2, LOOK_AT_Y = -0.2, FOV = 45;
+const cameraZ = (aspect: number) => (aspect < 0.8 ? 26 : aspect < 1.3 ? 19 : 14.5);
+
+/** Keeps the station in the upper right, outside every orbit, whatever the screen shape. */
+function stationPosition(aspect: number): [number, number, number] {
+  const z = cameraZ(aspect), depth = z + 1.5;
+  const halfWidth = Math.tan((FOV * Math.PI) / 360) * aspect;
+  const right = Math.min(0.54, halfWidth - 1.6 / depth - 0.06); // ✏️ how far right
+  const up = 0.2; // ✏️ how far up
+  const len = Math.hypot(z, CAMERA_Y - LOOK_AT_Y), sin = (CAMERA_Y - LOOK_AT_Y) / len, cos = z / len;
+  return [right * depth, CAMERA_Y + depth * (up * cos - sin), z - depth * (cos + up * sin)];
+}
 const SURFACES: Surface[] = ["gas", "ice", "desert"];
 
 function useHoverCursor(hovered: boolean) {
@@ -92,11 +105,9 @@ function CameraRig() {
   const { camera, pointer, size } = useThree();
   const target = useMemo(() => new THREE.Vector3(), []);
   useFrame((_, dt) => {
-    const aspect = size.width / size.height;
-    const z = aspect < 0.8 ? 26 : aspect < 1.3 ? 19 : 14.5;
-    target.set(pointer.x * 0.7, 4.2 + pointer.y * 0.35, z);
+    target.set(pointer.x * 0.7, CAMERA_Y + pointer.y * 0.35, cameraZ(size.width / size.height));
     camera.position.lerp(target, Math.min(1, dt * 1.5));
-    camera.lookAt(0, -0.2, 0);
+    camera.lookAt(0, LOOK_AT_Y, 0);
   });
   return null;
 }
@@ -104,7 +115,7 @@ function CameraRig() {
 export default function Scene() {
   const [animate] = useState(() => !prefersReducedMotion());
   return (
-    <Canvas dpr={[1, 2]} camera={{ position: [0, 4.2, 14.5], fov: 45, near: 0.1, far: 300 }} gl={{ antialias: true, powerPreference: "high-performance" }}>
+    <Canvas dpr={[1, 2]} camera={{ position: [0, CAMERA_Y, 14.5], fov: FOV, near: 0.1, far: 300 }} gl={{ antialias: true, powerPreference: "high-performance" }}>
       <color attach="background" args={["#05060a"]} />
       <ambientLight intensity={0.1} />
       <hemisphereLight args={["#bfe9ff", "#2a1606", 0.35]} />
@@ -121,9 +132,7 @@ export default function Scene() {
 
       {projects.slice(0, 3).map((_, i) => <OrbitingPlanet key={i} i={i} animate={animate} />)}
 
-      <Hotspot href="/blueprint" label="Station · Blueprint" labelOffset={1.0} position={[6.3, 0.9, 1.2]}>
-        {(h) => <Station hovered={h} animate={animate} />}
-      </Hotspot>
+      <StationHotspot animate={animate} />
 
       <Hotspot href="/contact" label="Signal · Contact" labelOffset={0.9} position={[3.5, -1.7, 4.3]}>
         {(h) => <Astronaut hovered={h} animate={animate} />}
@@ -136,6 +145,16 @@ export default function Scene() {
         <Vignette offset={0.3} darkness={0.65} />
       </EffectComposer>
     </Canvas>
+  );
+}
+
+function StationHotspot({ animate }: { animate: boolean }) {
+  const aspect = useThree((s) => s.size.width / s.size.height);
+  const position = useMemo(() => stationPosition(aspect), [aspect]);
+  return (
+    <Hotspot href="/blueprint" label="Station · Blueprint" labelOffset={1.0} position={position}>
+      {(h) => <Station hovered={h} animate={animate} />}
+    </Hotspot>
   );
 }
 
