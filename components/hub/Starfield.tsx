@@ -32,10 +32,13 @@ const fragmentShader = /* glsl */ `
   }
 `;
 
+const DRIFT_SPEED = 0.006; // ✏️ slow constant drift, radians per second
+
 export function Starfield({ count = 2600, radius = 60, depth = 40, animate = true }: { count?: number; radius?: number; depth?: number; animate?: boolean }) {
   const mat = useRef<THREE.ShaderMaterial>(null);
   const stars = useRef<THREE.Points>(null);
-  const startAngle = useRef(-starDrift.dir * 0.2); // arriving from another page: drift sideways into place
+  const drift = useRef(0);
+  const offset = useRef(-starDrift.amount * 0.16); // arriving from another page: drift sideways into place
   const geometry = useMemo(() => {
     const pos = new Float32Array(count * 3), size = new Float32Array(count), speed = new Float32Array(count), phase = new Float32Array(count), col = new Float32Array(count * 3);
     const palette = ["#ffffff", "#e8f2ff", "#2ad4ff", "#ffffff"].map((c) => new THREE.Color(c));
@@ -59,10 +62,14 @@ export function Starfield({ count = 2600, radius = 60, depth = 40, animate = tru
   const uniforms = useMemo(() => ({ uTime: { value: 0 }, uPixelRatio: { value: typeof window !== "undefined" ? Math.min(window.devicePixelRatio, 2) : 1 } }), []);
   useFrame((s, dt) => {
     if (animate && mat.current) mat.current.uniforms.uTime.value = s.clock.elapsedTime;
-    if (animate && stars.current) stars.current.rotation.y *= Math.exp(-3.5 * Math.min(dt, 0.05));
+    if (animate && stars.current) {
+      offset.current *= Math.exp(-3.5 * Math.min(dt, 0.05));
+      drift.current += DRIFT_SPEED * Math.min(dt, 0.05);
+      stars.current.rotation.y = offset.current + drift.current;
+    }
   });
   return (
-    <points ref={stars} geometry={geometry} rotation-y={animate ? startAngle.current : 0}>
+    <points ref={stars} geometry={geometry}>
       <shaderMaterial ref={mat} vertexShader={vertexShader} fragmentShader={fragmentShader} uniforms={uniforms} transparent depthWrite={false} blending={THREE.AdditiveBlending} />
     </points>
   );
