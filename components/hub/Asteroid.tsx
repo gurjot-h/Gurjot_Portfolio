@@ -4,7 +4,8 @@
 // and a glow while it's moving. Hover: tumbles faster with a cyan glow.
 import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Html, Trail } from "@react-three/drei";
+import { Trail } from "@react-three/drei";
+import { HubLabel } from "./HubLabel";
 import * as THREE from "three";
 import { makeNoise3 } from "./noise";
 import { asteroidInput } from "./store";
@@ -72,9 +73,7 @@ export function Asteroid({ hovered, start = [-3.6, -1.7, 3.5], animate = true }:
           <meshStandardMaterial color="#5a5550" roughness={0.95} metalness={0.05} flatShading />
         </mesh>
       </Trail>
-      <Html position={[0, -0.75, 0]} center style={{ pointerEvents: "none" }} zIndexRange={[10, 0]}>
-        <span className={`hub-label ${hovered ? "is-hovered" : ""}`}>Asteroid · Skills</span>
-      </Html>
+      <HubLabel text="Asteroid · Skills" hovered={hovered} offset={0.75} />
     </group>
   );
 }

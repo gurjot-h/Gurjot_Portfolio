@@ -159,6 +159,22 @@ img, video { display: block; max-width: 100%; }
 .nav__link[aria-current="page"]::after { opacity: 1; background: var(--color-accent-primary); box-shadow: 0 0 8px var(--color-accent-secondary); }
 @media (max-width: 900px) { .nav__links { display: none; } }
 
+/* ───────── Page transition (streaks are in components/PageTransition.tsx) ───────── */
+:root { --warp-dir: 1; --warp-distance: 14vw; } /* direction is set per navigation; distance = how far pages slide */
+.nav { view-transition-name: site-nav; }
+::view-transition { pointer-events: none; }
+::view-transition-group(site-nav) { animation: none; z-index: 100; }
+::view-transition-old(site-nav), ::view-transition-old(root) { display: none; }
+::view-transition-new(site-nav), ::view-transition-new(root) { animation: none; }
+::view-transition-old(.warp) { animation: warp-out 240ms cubic-bezier(0.5, 0, 0.9, 0.5) both; }
+::view-transition-new(.warp) { animation: warp-in 460ms cubic-bezier(0.15, 0.8, 0.25, 1) 100ms both; }
+@keyframes warp-out { to { transform: translateX(calc(var(--warp-dir) * var(--warp-distance) * -1)); opacity: 0; } }
+@keyframes warp-in { from { transform: translateX(calc(var(--warp-dir) * var(--warp-distance))); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.warp) { display: none; }
+  ::view-transition-new(.warp) { animation: none; }
+}
+
 /* ───────── Back rail button ───────── */
 .back-rail {
   position: fixed; left: 20px; top: 50%; transform: translateY(-50%); z-index: 40;

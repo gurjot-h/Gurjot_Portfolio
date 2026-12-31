@@ -4,7 +4,7 @@
 // station (Blueprint), astronaut (Contact) and the pilotable asteroid (Skills).
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Html, Line } from "@react-three/drei";
+import { Line } from "@react-three/drei";
 import { Bloom, EffectComposer, Vignette } from "@react-three/postprocessing";
 import { useRouter } from "next/navigation";
 import * as THREE from "three";
@@ -15,6 +15,7 @@ import { Planet3D, type Surface } from "./Planet3D";
 import { Station } from "./Station";
 import { Astronaut } from "./Astronaut";
 import { Asteroid } from "./Asteroid";
+import { HubLabel } from "./HubLabel";
 import { prefersReducedMotion } from "./store";
 
 // ✏️ Tweak positions here. Orbits are circles in the XZ plane, seen from above at an angle.
@@ -49,9 +50,7 @@ function Hotspot({ href, label, labelOffset, children, position }: {
       onClick={(e) => { e.stopPropagation(); router.push(href); }}
     >
       {children(hovered)}
-      <Html position={[0, -labelOffset, 0]} center style={{ pointerEvents: "none" }} zIndexRange={[10, 0]}>
-        <span className={`hub-label ${hovered ? "is-hovered" : ""}`}>{label}</span>
-      </Html>
+      <HubLabel text={label} hovered={hovered} offset={labelOffset} />
     </group>
   );
 }
