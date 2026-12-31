@@ -5,8 +5,9 @@ import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { makeNoise3 } from "./noise";
+import { isDetailed, surfaceSampler, type DetailedSurface } from "../planetSurface";
 
-export type Surface = "gas" | "ice" | "desert";
+export type Surface = "gas" | "ice" | "desert" | DetailedSurface;
 
 function surfaceTexture(color: string, surface: Surface, seed: number) {
   const W = 512, H = 256;
@@ -19,11 +20,18 @@ function surfaceTexture(color: string, surface: Surface, seed: number) {
   const light = base.clone().lerp(new THREE.Color("#ffffff"), 0.55);
   const dark = base.clone().lerp(new THREE.Color("#000000"), 0.45);
   const c = new THREE.Color();
+  const sample = isDetailed(surface) ? surfaceSampler(surface) : null;
   for (let y = 0; y < H; y++) {
     const lat = (y / H - 0.5) * Math.PI;
     for (let x = 0; x < W; x++) {
       const lon = (x / W) * Math.PI * 2;
       const px = Math.cos(lat) * Math.cos(lon), py = Math.sin(lat), pz = Math.cos(lat) * Math.sin(lon);
+      if (sample) {
+        const o = (y * W + x) * 4;
+        [img.data[o], img.data[o + 1], img.data[o + 2]] = sample(px, py, pz);
+        img.data[o + 3] = 255;
+        continue;
+      }
       let v: number;
       if (surface === "gas") {
         const warp = fbm(px * 2.2, py * 2.2, pz * 2.2) * 3.2;
@@ -107,7 +115,8 @@ export function Planet3D({
       </sprite>
       <mesh ref={body} rotation={[0.25, 0, 0.12]}>
         <sphereGeometry args={[size, 64, 64]} />
-        <meshStandardMaterial map={map} roughness={0.9} metalness={0} />
+        {/* Earth gets a little light of its own so the orange black-hole light doesn't hide its blues */}
+        <meshStandardMaterial map={map} roughness={0.9} metalness={0} emissiveMap={map} emissive="#ffffff" emissiveIntensity={surface === "earth" ? 0.35 : 0} />
       </mesh>
       <mesh scale={1.03} material={atmo}>
         <sphereGeometry args={[size, 48, 48]} />

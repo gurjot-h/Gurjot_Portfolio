@@ -39,7 +39,7 @@ export type Project = {
     color: string; // main surface colour
     glow: string; // glow colour behind it
     image?: string; // optional render for 2D cards, e.g. "/projects/project-one/planet.png" (black background)
-    surface?: "gas" | "ice" | "desert"; // look of the 3D planet on Home
+    surface?: "gas" | "ice" | "desert" | "arrakis" | "earth"; // look of the planet ("arrakis" and "earth" are detailed in 2D too)
   };
 
   cover?: Media; // big image for the Projects grid card
