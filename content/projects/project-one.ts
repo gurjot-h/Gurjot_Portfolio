@@ -12,7 +12,7 @@ const project: Project = {
   year: 2026,
   category: "Team project", // TODO
 
-  planet: { surface: "gas", color: "#F7C59F", glow: "#FFC79A" /* image: "/projects/project-one/planet.png" */ },
+  planet: { surface: "ice", color: "#7FD8F0", glow: "#2AD4FF" /* image: "/projects/project-one/planet.png" */ },
 
   cover: { src: "", alt: "TODO: describe the cover image" },
 

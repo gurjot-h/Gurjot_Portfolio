@@ -52,7 +52,7 @@ export function ProgressHUD({ sections }: { sections: Section[] }) {
       <div
         aria-hidden
         style={{
-          position: "absolute", right: 2, top: 4, bottom: 4, width: 1,
+          position: "absolute", right: 3.5, top: 6, bottom: 6, width: 1,
           background: "var(--color-border-subtle)",
         }}
       >
@@ -64,7 +64,7 @@ export function ProgressHUD({ sections }: { sections: Section[] }) {
         />
       </div>
 
-      <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 14 }}>
+      <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 18 }}>
         {sections.map((s, i) => {
           const isActive = s.id === active;
           const showLabel = hovered === s.id;
@@ -78,9 +78,9 @@ export function ProgressHUD({ sections }: { sections: Section[] }) {
                 onBlur={() => setHovered(null)}
                 aria-current={isActive ? "true" : undefined}
                 style={{
-                  position: "relative", display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 10,
+                  position: "relative", display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 12,
                   background: "none", border: 0, padding: 0, cursor: "pointer",
-                  font: "500 10px/1 'JetBrains Mono', monospace", letterSpacing: "0.16em", textTransform: "uppercase",
+                  font: "500 13px/1 'JetBrains Mono', monospace", letterSpacing: "0.16em", textTransform: "uppercase",
                   color: isActive ? "var(--color-text-accent)" : "var(--color-text-tertiary)",
                   transition: "color 200ms ease",
                 }}
@@ -102,7 +102,7 @@ export function ProgressHUD({ sections }: { sections: Section[] }) {
                 <span>{String(i + 1).padStart(2, "0")}</span>
 
                 {/* dot slot — the glowing active dot glides between slots */}
-                <span style={{ position: "relative", width: 6, height: 6 }}>
+                <span style={{ position: "relative", width: 8, height: 8 }}>
                   <span
                     style={{
                       position: "absolute", inset: 0, borderRadius: 999,

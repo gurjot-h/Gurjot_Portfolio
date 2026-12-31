@@ -19,8 +19,8 @@ import { prefersReducedMotion } from "./store";
 
 // ✏️ Tweak positions here. Orbits are circles in the XZ plane, seen from above at an angle.
 const ORBITS = [
-  { radius: 4.9, angle: -2.55, size: 0.62 }, // project 1
-  { radius: 6.9, angle: 3.0, size: 0.56 }, // project 2
+  { radius: 6.9, angle: 3.0, size: 0.56 }, // project 1
+  { radius: 4.9, angle: -2.55, size: 0.62 }, // project 2
   { radius: 5.9, angle: -0.7, size: 0.48 }, // project 3
 ];
 const ORBIT_SPEED = 0.012; // radians per second
