@@ -41,7 +41,13 @@ body {
   margin: 0;
   color: var(--color-text-primary);
   background-color: var(--color-bg-base);
-  /* sparse starfield, drawn with CSS so it costs nothing */
+  font: 400 16px/1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+/* Starfield behind every page, drawn with CSS. It drifts on page changes: see components/SpaceBackground.tsx */
+.stars-box { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.stars { position: absolute; top: 0; left: 0; height: 100%; }
+.stars--far {
   background-image:
     radial-gradient(1.5px 1.5px at 12% 18%, #fff9 50%, transparent 51%),
     radial-gradient(1px 1px at 37% 72%, #fff8 50%, transparent 51%),
@@ -51,15 +57,11 @@ body {
     radial-gradient(1px 1px at 23% 47%, #fff6 50%, transparent 51%),
     radial-gradient(1px 1px at 52% 93%, #fff6 50%, transparent 51%);
   background-size: 620px 620px;
-  background-attachment: fixed;
-  font: 400 16px/1.6 var(--font-body);
-  -webkit-font-smoothing: antialiased;
 }
 /* Extra stars on every page except Home (which has its own 3D stars).
-   Different tile size from the base layer so the pattern doesn't visibly repeat.
    Delete this block to go back to the original, sparser sky. */
-body:not(:has(.hub))::after {
-  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+body:has(.hub) .stars--near { visibility: hidden; }
+.stars--near {
   background-image:
     radial-gradient(1.5px 1.5px at 8% 64%, #fff9 50%, transparent 51%),
     radial-gradient(1px 1px at 19% 29%, #fff8 50%, transparent 51%),
@@ -158,22 +160,6 @@ img, video { display: block; max-width: 100%; }
 .nav__link[aria-current="page"] { color: var(--color-text-accent); }
 .nav__link[aria-current="page"]::after { opacity: 1; background: var(--color-accent-primary); box-shadow: 0 0 8px var(--color-accent-secondary); }
 @media (max-width: 900px) { .nav__links { display: none; } }
-
-/* ───────── Page transition (streaks are in components/PageTransition.tsx) ───────── */
-:root { --warp-dir: 1; --warp-distance: 14vw; } /* direction is set per navigation; distance = how far pages slide */
-.nav { view-transition-name: site-nav; }
-::view-transition { pointer-events: none; }
-::view-transition-group(site-nav) { animation: none; z-index: 100; }
-::view-transition-old(site-nav), ::view-transition-old(root) { display: none; }
-::view-transition-new(site-nav), ::view-transition-new(root) { animation: none; }
-::view-transition-old(.warp) { animation: warp-out 240ms cubic-bezier(0.5, 0, 0.9, 0.5) both; }
-::view-transition-new(.warp) { animation: warp-in 460ms cubic-bezier(0.15, 0.8, 0.25, 1) 100ms both; }
-@keyframes warp-out { to { transform: translateX(calc(var(--warp-dir) * var(--warp-distance) * -1)); opacity: 0; } }
-@keyframes warp-in { from { transform: translateX(calc(var(--warp-dir) * var(--warp-distance))); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(.warp) { display: none; }
-  ::view-transition-new(.warp) { animation: none; }
-}
 
 /* ───────── Back rail button ───────── */
 .back-rail {

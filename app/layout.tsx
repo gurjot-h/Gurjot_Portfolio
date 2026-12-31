@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
-import { PageTransition } from "@/components/PageTransition";
+import { SpaceBackground } from "@/components/SpaceBackground";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -21,8 +21,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        <SpaceBackground />
         <Nav />
-        <PageTransition>{children}</PageTransition>
+        {children}
       </body>
     </html>
   );

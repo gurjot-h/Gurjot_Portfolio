@@ -3,6 +3,7 @@
 import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+import { starDrift } from "./store";
 
 const vertexShader = /* glsl */ `
   uniform float uTime;
@@ -33,6 +34,8 @@ const fragmentShader = /* glsl */ `
 
 export function Starfield({ count = 2600, radius = 60, depth = 40, animate = true }: { count?: number; radius?: number; depth?: number; animate?: boolean }) {
   const mat = useRef<THREE.ShaderMaterial>(null);
+  const stars = useRef<THREE.Points>(null);
+  const startAngle = useRef(-starDrift.dir * 0.2); // arriving from another page: drift sideways into place
   const geometry = useMemo(() => {
     const pos = new Float32Array(count * 3), size = new Float32Array(count), speed = new Float32Array(count), phase = new Float32Array(count), col = new Float32Array(count * 3);
     const palette = ["#ffffff", "#e8f2ff", "#2ad4ff", "#ffffff"].map((c) => new THREE.Color(c));
@@ -54,9 +57,12 @@ export function Starfield({ count = 2600, radius = 60, depth = 40, animate = tru
     return g;
   }, [count, radius, depth]);
   const uniforms = useMemo(() => ({ uTime: { value: 0 }, uPixelRatio: { value: typeof window !== "undefined" ? Math.min(window.devicePixelRatio, 2) : 1 } }), []);
-  useFrame((s) => { if (animate && mat.current) mat.current.uniforms.uTime.value = s.clock.elapsedTime; });
+  useFrame((s, dt) => {
+    if (animate && mat.current) mat.current.uniforms.uTime.value = s.clock.elapsedTime;
+    if (animate && stars.current) stars.current.rotation.y *= Math.exp(-3.5 * Math.min(dt, 0.05));
+  });
   return (
-    <points geometry={geometry}>
+    <points ref={stars} geometry={geometry} rotation-y={animate ? startAngle.current : 0}>
       <shaderMaterial ref={mat} vertexShader={vertexShader} fragmentShader={fragmentShader} uniforms={uniforms} transparent depthWrite={false} blending={THREE.AdditiveBlending} />
     </points>
   );

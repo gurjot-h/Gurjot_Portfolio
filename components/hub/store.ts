@@ -17,3 +17,6 @@ export const asteroidInput = {
 
 export const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Which way the stars last drifted on a page change: 1 forward, -1 back, 0 not yet. */
+export const starDrift = { dir: 0 };
