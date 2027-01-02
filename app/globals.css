@@ -139,7 +139,7 @@ img, video { display: block; max-width: 100%; }
   position: fixed; top: 24px; left: 50%; transform: translateX(-50%); z-index: 50;
   width: min(1200px, calc(100% - 32px)); display: flex; align-items: center; justify-content: space-between;
   padding: 16px 24px; border-radius: 32px;
-  background: color-mix(in srgb, var(--color-bg-base) 62%, transparent);
+  background: color-mix(in srgb, var(--color-bg-base) 76%, transparent);
   backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
   border: 1.5px solid transparent;
   background-clip: padding-box;
@@ -237,10 +237,11 @@ figcaption { margin-top: 10px; }
 .project-card__cover .planet { position: absolute; width: 70%; right: -10%; top: 15%; }
 .project-card__body { display: grid; gap: 12px; padding: 24px; }
 
-/* soft fade at the top so content scrolling up disappears behind the floating nav */
+/* soft fade above the floating nav so scrolling content disappears at the top edge.
+   It stops where the nav starts (24px), so the nav glass is evenly see-through. */
 body::before {
-  content: ""; position: fixed; inset: 0 0 auto 0; height: 130px; z-index: 45; pointer-events: none;
-  background: linear-gradient(var(--color-bg-base) 35%, transparent);
+  content: ""; position: fixed; inset: 0 0 auto 0; height: 24px; z-index: 45; pointer-events: none;
+  background: linear-gradient(var(--color-bg-base), transparent);
 }
 
 /* ───────── Home hub ───────── */
