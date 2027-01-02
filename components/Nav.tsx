@@ -26,10 +26,16 @@ export function Nav() {
     return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
   }, [open]);
 
+  const brand = <><span className="nav__signal" aria-hidden />{site.name}</>;
+
   return (
     <>
       <header className="nav">
-        <span className="nav__brand"><span className="nav__signal" aria-hidden />{site.name}</span>
+        {site.linkedin ? (
+          <a className="nav__brand" href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${site.name} on LinkedIn (opens in a new tab)`}>{brand}</a>
+        ) : (
+          <span className="nav__brand">{brand}</span>
+        )}
         <nav aria-label="Main">
           <ul className="nav__links">
             {links.map((l) => (

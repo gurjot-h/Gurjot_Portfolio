@@ -150,6 +150,8 @@ img, video { display: block; max-width: 100%; }
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
 }
 .nav__brand { display: flex; align-items: center; gap: 12px; font: 500 12px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; }
+a.nav__brand { text-decoration: none; transition: color 200ms ease; }
+a.nav__brand:hover { color: var(--color-text-accent); }
 .nav__signal { width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent-signal); box-shadow: 0 0 8px var(--color-accent-signal); }
 .nav__links { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; }
 .nav__link {

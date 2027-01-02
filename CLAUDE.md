@@ -17,7 +17,7 @@ An interactive, space-themed portfolio for employers in digital design & develop
 - Palette **Dune Spice** (default): primary `#FF8A1F`, hover/text-accent `#FFB36B`, secondary fire `#FF4D12`, signal cyan `#2AD4FF`. Blue & Red is the alternate theme (`data-theme="blue-red"`).
 - Type: Syncopate Bold (display, uppercase, wide tracking), Space Grotesk (headings/body), JetBrains Mono (HUD labels, uppercase).
 - Shapes: buttons and tags fully rounded (pill) to match the pill nav; cards 6–12px radius.
-- Nav: lensed glass, edge gradient **cyan on the left → orange on the right** (user rejected the swapped version). Fixed height so hover doesn't resize it. Has a Home link before About; clicking the name does nothing.
+- Nav: lensed glass, edge gradient **cyan on the left → orange on the right** (user rejected the swapped version). Fixed height so hover doesn't resize it. Has a Home link before About; clicking the name opens LinkedIn in a new tab (`site.linkedin`).
 - Buttons: hover = slight grow + a signal-colour streak racing once around the border (~0.3s), tail thinning toward the end.
 - Hover glows on hub objects are soft (user asked to tone them down). Station and astronaut have no glow.
 
